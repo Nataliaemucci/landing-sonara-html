@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SONARA — Tu idea. Tu sonido. Tu canción.</title>
+<meta name="description" content="Una nueva forma de crear música: transformá ideas, voces, ritmos y melodías en canciones con inteligencia artificial.">
+<style>
+:root{
+  --bg:#07070b;
+  --surface:#101017;
+  --surface2:#171720;
+  --text:#f5f5f7;
+  --muted:#a5a5b2;
+  --line:rgba(255,255,255,.09);
+  --accent:#a78bfa;
+  --accent2:#67e8f9;
+  --pink:#f0abfc;
+  --green:#86efac;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 80% 10%,rgba(167,139,250,.15),transparent 28rem),
+  radial-gradient(circle at 15% 30%,rgba(103,232,249,.08),transparent 24rem),
+  var(--bg);color:var(--text);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  line-height:1.5;
+}
+a{color:inherit;text-decoration:none}
+.container{width:min(1160px,calc(100% - 40px));margin:auto}
+nav{
+  position:sticky;top:0;z-index:10;
+  background:rgba(7,7,11,.72);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line)
+}
+.nav-inner{height:72px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:800;letter-spacing:-.04em;font-size:1.2rem}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:26px;color:#c8c8d1;font-size:.92rem}
+.nav-links a:hover{color:white}
+.nav-cta{
+  padding:9px 15px;border:1px solid var(--line);border-radius:999px;
+  background:#fff;color:#08080b;font-weight:700;font-size:.86rem
+}
+.hero{padding:110px 0 90px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:center}
+.eyebrow{
+  display:inline-flex;gap:8px;align-items:center;padding:7px 11px;
+  border:1px solid var(--line);border-radius:999px;color:#d8d8e0;
+  background:rgba(255,255,255,.035);font-size:.78rem
+}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--accent2);box-shadow:0 0 18px var(--accent2)}
+h1{font-size:clamp(3.5rem,7vw,6.6rem);line-height:.91;letter-spacing:-.075em;margin:24px 0}
+.gradient{
+  background:linear-gradient(100deg,#fff 10%,#c4b5fd 48%,#67e8f9 90%);
+  -webkit-background-clip:text;background-clip:text;color:transparent
+}
+.hero p{font-size:1.16rem;color:var(--muted);max-width:610px}
+.actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{padding:13px 19px;border-radius:12px;font-weight:750;border:1px solid var(--line)}
+.btn-primary{background:#fff;color:#08080b}
+.btn-secondary{background:rgba(255,255,255,.045)}
+.hero-card{
+  min-height:490px;border:1px solid var(--line);border-radius:28px;
+  background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.025));
+  padding:24px;position:relative;overflow:hidden;
+  box-shadow:0 30px 100px rgba(0,0,0,.45)
+}
+.orbit{
+  position:absolute;width:430px;height:430px;border-radius:50%;
+  border:1px solid rgba(167,139,250,.22);left:50%;top:50%;transform:translate(-50%,-50%)
+}
+.orbit:before,.orbit:after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(103,232,249,.16)}
+.orbit:before{inset:45px}.orbit:after{inset:105px}
+.core{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:150px;height:150px;border-radius:50%;
+  display:grid;place-items:center;text-align:center;
+  background:radial-gradient(circle at 35% 30%,#d8b4fe,#8b5cf6 50%,#4c1d95);
+  box-shadow:0 0 100px rgba(139,92,246,.45)
+}
+.core strong{font-size:1.05rem}.core small{display:block;color:#eee;margin-top:3px}
+.pill{
+  position:absolute;padding:9px 12px;border:1px solid var(--line);
+  background:rgba(10,10,15,.82);border-radius:999px;font-size:.78rem;
+  box-shadow:0 10px 35px rgba(0,0,0,.3)
+}
+.p1{top:72px;left:38px}.p2{top:120px;right:28px}.p3{bottom:118px;left:25px}
+.p4{bottom:62px;right:50px}.p5{top:220px;right:8px}
+.wave{
+  position:absolute;left:25px;right:25px;bottom:24px;height:54px;
+  display:flex;gap:4px;align-items:center;justify-content:center
+}
+.wave i{width:3px;border-radius:5px;background:linear-gradient(#67e8f9,#a78bfa);opacity:.8}
+section{padding:105px 0;border-top:1px solid var(--line)}
+.section-head{max-width:760px;margin-bottom:48px}
+.kicker{color:var(--accent2);font-size:.76rem;text-transform:uppercase;letter-spacing:.16em;font-weight:800}
+h2{font-size:clamp(2.4rem,5vw,4.5rem);line-height:.98;letter-spacing:-.06em;margin:12px 0 18px}
+.lead{font-size:1.08rem;color:var(--muted)}
+.problem{
+  display:grid;grid-template-columns:1fr 1fr;gap:18px
+}
+.panel{padding:30px;border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.025)}
+.panel h3{margin-top:0;font-size:1.25rem}
+.panel p,.panel li{color:var(--muted)}
+.panel ul{padding-left:20px}
+.quote{
+  margin-top:35px;padding:28px;border-left:2px solid var(--accent);
+  background:linear-gradient(90deg,rgba(167,139,250,.08),transparent);
+  font-size:1.5rem;font-weight:750;letter-spacing:-.025em
+}
+.input-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.input-card{
+  min-height:150px;padding:22px;border:1px solid var(--line);border-radius:20px;
+  background:linear-gradient(145deg,rgba(255,255,255,.05),rgba(255,255,255,.018));
+  transition:.2s
+}
+.input-card:hover{transform:translateY(-3px);border-color:rgba(167,139,250,.4)}
+.icon{font-size:1.8rem;margin-bottom:15px}.input-card strong{display:block}.input-card span{color:var(--muted);font-size:.9rem}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{position:relative;padding:25px;border-top:1px solid rgba(167,139,250,.45)}
+.num{font-size:.72rem;color:var(--accent2);font-weight:800;letter-spacing:.1em}
+.step h3{font-size:1.1rem}.step p{color:var(--muted);font-size:.92rem}
+.inclusion{
+  border-radius:32px;padding:55px;
+  background:
+    radial-gradient(circle at 85% 15%,rgba(103,232,249,.12),transparent 22rem),
+    radial-gradient(circle at 15% 90%,rgba(167,139,250,.14),transparent 25rem),
+    #0e0e15;
+  border:1px solid rgba(167,139,250,.18)
+}
+.inclusion-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.inclusion h2{max-width:700px}
+.inclusion strong.highlight{color:#fff}
+.access-card{
+  padding:25px;border:1px solid var(--line);border-radius:22px;background:rgba(0,0,0,.18)
+}
+.access-card .big{font-size:3.2rem;line-height:1;margin-bottom:12px}
+.access-card p{color:var(--muted)}
+.manifesto{
+  font-size:clamp(1.6rem,3vw,2.5rem);line-height:1.15;letter-spacing:-.04em;
+  max-width:900px
+}
+.producer{
+  display:grid;grid-template-columns:.8fr 1.2fr;gap:22px
+}
+.chat{border:1px solid var(--line);border-radius:24px;background:#0d0d13;padding:22px}
+.msg{padding:15px 17px;border-radius:15px;margin:10px 0;max-width:80%}
+.user{background:#fff;color:#111;margin-left:auto}.ai{background:#1b1b25;color:#ddd}
+.track-list{border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.track{display:flex;align-items:center;gap:15px;padding:17px 20px;border-bottom:1px solid var(--line)}
+.track:last-child{border:0}.bar{height:6px;flex:1;background:linear-gradient(90deg,#a78bfa,#67e8f9);border-radius:99px;opacity:.65}
+.community{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.social-card{min-height:220px;padding:25px;border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.025)}
+.social-card .mini-wave{height:55px;display:flex;align-items:center;gap:3px;margin:20px 0}
+.social-card .mini-wave i{flex:1;height:var(--h);background:#777;border-radius:5px}
+.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.feature{padding:27px;border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.025)}
+.feature h3{margin:0 0 10px;font-size:1.12rem}
+.feature p{margin:0;color:var(--muted)}
+.differential-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.differential-card{padding:26px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,rgba(167,139,250,.06),rgba(255,255,255,.02))}
+.differential-card .tag{font-size:.72rem;text-transform:uppercase;letter-spacing:.13em;color:var(--accent2);font-weight:800}
+.differential-card h3{margin:10px 0}.differential-card p{color:var(--muted)}
+.flow-line{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:35px}
+.flow-item{padding:24px 18px;border-top:1px solid rgba(167,139,250,.45);position:relative}
+.flow-item:not(:last-child):after{content:"→";position:absolute;right:-9px;top:-14px;color:var(--accent);font-size:1.3rem;background:var(--bg);padding:0 5px}
+.flow-item b{display:block;margin-bottom:8px}.flow-item span{color:var(--muted);font-size:.88rem}
+.community-wide{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.community-feature{padding:32px;border:1px solid var(--line);border-radius:24px;background:rgba(255,255,255,.025)}
+.community-feature h3{font-size:1.35rem;margin-top:0}.community-feature p,.community-feature li{color:var(--muted)}
+.mini-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.mini-tags span{padding:7px 10px;border:1px solid var(--line);border-radius:999px;color:#cfcfd8;font-size:.78rem}
+.cta{
+  text-align:center;padding:110px 20px;
+  border-top:1px solid var(--line)
+}
+.cta h2{max-width:900px;margin:15px auto}
+.cta p{color:var(--muted);max-width:620px;margin:0 auto 28px}
+footer{padding:28px 0;border-top:1px solid var(--line);color:#777;font-size:.82rem}
+footer .container{display:flex;justify-content:space-between}
+@media(max-width:850px){
+  .nav-links{display:none}
+  .hero-grid,.problem,.inclusion-grid,.producer{grid-template-columns:1fr}
+  .hero{padding-top:75px}
+  .hero-card{min-height:420px}
+  .input-grid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .community{grid-template-columns:1fr}
+  .feature-grid,.differential-grid,.community-wide{grid-template-columns:1fr}
+  .flow-line{grid-template-columns:1fr}
+  .flow-item:not(:last-child):after{content:"↓";right:auto;left:18px;top:auto;bottom:-13px}
+  .inclusion{padding:32px}
+}
+@media(max-width:540px){
+  .container{width:min(100% - 28px,1160px)}
+  .input-grid,.steps{grid-template-columns:1fr}
+  h1{font-size:3.4rem}
+  section{padding:75px 0}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a class="logo" href="#">SONARA<span>●</span></a>
+    <div class="nav-links">
+      <a href="#propuesta">Propuesta</a>
+      <a href="#flujo">Flujo</a>
+      <a href="#caracteristicas">Características</a>
+      <a href="#diferencial">Diferencial</a>
+      <a href="#comunidad">Comunidad</a>
+    </div>
+    <a class="nav-cta" href="#vision">Nuestra visión</a>
+  </div>
+</nav>
+
+<main>
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> Una nueva forma de crear música</div>
+      <h1>De una idea<br><span class="gradient">a una canción.</span></h1>
+      <p>
+        Una plataforma de creación musical asistida por IA donde no necesitás saber
+        tocar un instrumento, producir, mezclar o dominar un estudio.
+        <strong>La creatividad empieza con vos.</strong>
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#idea">Conocer la propuesta</a>
+        <a class="btn btn-secondary" href="#inclusion">Crear sin límites →</a>
+      </div>
+    </div>
+
+    <div class="hero-card" aria-label="Concepto visual de la plataforma">
+      <div class="orbit"></div>
+      <div class="core"><div><strong>AI<br>Music<br>Producer</strong><small>tu idea → canción</small></div></div>
+      <div class="pill p1">🎤 Tu voz</div>
+      <div class="pill p2">📝 Tu letra</div>
+      <div class="pill p3">🥁 Tu ritmo</div>
+      <div class="pill p4">🎸 Tu instrumento</div>
+      <div class="pill p5">💡 Tu idea</div>
+      <div class="wave">
+        <i style="height:18px"></i><i style="height:31px"></i><i style="height:45px"></i><i style="height:24px"></i>
+        <i style="height:51px"></i><i style="height:35px"></i><i style="height:17px"></i><i style="height:43px"></i>
+        <i style="height:27px"></i><i style="height:50px"></i><i style="height:34px"></i><i style="height:20px"></i>
+        <i style="height:42px"></i><i style="height:30px"></i><i style="height:47px"></i><i style="height:22px"></i>
+        <i style="height:38px"></i><i style="height:17px"></i><i style="height:32px"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="propuesta">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">01 — Propuesta</div>
+      <h2>Una plataforma que empieza con la persona, no con el modelo.</h2>
+      <p class="lead">
+        La propuesta es crear una experiencia de creación musical asistida por IA
+        que permita transformar una idea humana en una canción, independientemente
+        del nivel de conocimiento musical o de la capacidad de ejecutar un instrumento.
+      </p>
+    </div>
+
+    <div class="problem">
+      <div class="panel">
+        <h3>Para quien nunca hizo música</h3>
+        <p>
+          Puede comenzar cantando, escribiendo, golpeando una mesa, haciendo beatbox
+          o simplemente describiendo qué quiere escuchar.
+        </p>
+        <p><strong>No necesita saber de acordes, producción ni mezcla.</strong></p>
+      </div>
+      <div class="panel">
+        <h3>Para quien ya crea música</h3>
+        <p>
+          Puede aportar melodías, grabaciones, instrumentos, estructura, voz y
+          decisiones de producción, utilizando la IA como asistente creativo.
+        </p>
+        <p><strong>La herramienta crece con el usuario.</strong></p>
+      </div>
+    </div>
+
+    <div class="quote">
+      “Vos sos el origen creativo. La IA es quien te ayuda a llevar la idea más lejos.”
+    </div>
+  </div>
+</section>
+
+<section id="flujo">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">02 — Flujo</div>
+      <h2>De cualquier idea<br>hasta una canción.</h2>
+      <p class="lead">
+        El recorrido debe sentirse simple incluso para alguien que nunca produjo música.
+        El usuario aporta progresivamente lo que tiene y la plataforma lo acompaña.
+      </p>
+    </div>
+
+    <div class="flow-line">
+      <div class="flow-item"><b>01 · Capturar</b><span>Voz, ritmo, melodía, letra, instrumento o idea.</span></div>
+      <div class="flow-item"><b>02 · Definir</b><span>Estilo, energía, ambiente, instrumentos y estructura.</span></div>
+      <div class="flow-item"><b>03 · Generar</b><span>La idea se transforma en una primera producción.</span></div>
+      <div class="flow-item"><b>04 · Producir</b><span>El AI Producer interpreta nuevas instrucciones.</span></div>
+      <div class="flow-item"><b>05 · Compartir</b><span>Guardar, publicar, colaborar o crear un remix.</span></div>
+    </div>
+
+    <div class="quote">
+      “No hace falta saber cómo construir una canción para saber qué canción querés crear.”
+    </div>
+  </div>
+</section>
+
+<section id="caracteristicas">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">03 — Características</div>
+      <h2>Todo lo necesario para<br>darle forma a una idea.</h2>
+      <p class="lead">
+        La plataforma combina captura creativa, generación, producción y comunidad
+        en una misma experiencia.
+      </p>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature"><h3>🎤 Captura de voz y melodía</h3><p>Tararear o cantar una idea para convertirla en una base musical.</p></div>
+      <div class="feature"><h3>🥁 Captura de ritmos</h3><p>Golpes, beatbox, palmas y sonidos cotidianos pueden convertirse en patrones musicales.</p></div>
+      <div class="feature"><h3>📝 Creación y adaptación de letras</h3><p>Crear, continuar, modificar o adaptar una letra a una idea musical.</p></div>
+      <div class="feature"><h3>🎸 Instrumentación</h3><p>Elegir instrumentos o dejar que la IA proponga una instrumentación adecuada.</p></div>
+      <div class="feature"><h3>🎙️ Identidad vocal</h3><p>La posibilidad de trabajar con una representación de la propia voz bajo consentimiento.</p></div>
+      <div class="feature"><h3>🤖 AI Music Producer</h3><p>Dar instrucciones musicales en lenguaje natural para modificar la producción.</p></div>
+      <div class="feature"><h3>🎚️ Producción por pistas</h3><p>Trabajar conceptualmente con voz, batería, guitarras, bajo, teclados, coros y otras capas.</p></div>
+      <div class="feature"><h3>🕘 Versiones</h3><p>Conservar la evolución de una canción y volver a versiones anteriores.</p></div>
+      <div class="feature"><h3>🎵 Remix y colaboración</h3><p>Permitir que otras personas aporten ideas y construyan sobre una creación.</p></div>
+      <div class="feature"><h3>🧬 Creative DNA</h3><p>Mostrar de dónde provienen los elementos creativos de una canción.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="diferencial">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">04 — Diferencial</div>
+      <h2>No queremos ser<br>“otro generador de canciones”.</h2>
+      <p class="lead">
+        El diferencial está en la experiencia completa: capturar una idea humana,
+        transformarla, producirla y permitir que siga evolucionando.
+      </p>
+    </div>
+
+    <div class="differential-grid">
+      <div class="differential-card"><div class="tag">Idea-first</div><h3>La idea es protagonista.</h3><p>La IA no reemplaza el punto de partida creativo: trabaja a partir de lo que aporta la persona.</p></div>
+      <div class="differential-card"><div class="tag">Multimodal</div><h3>No existe una única forma de crear.</h3><p>Texto, voz, audio, ritmo, instrumentos y descripciones pueden formar parte del mismo proyecto.</p></div>
+      <div class="differential-card"><div class="tag">Inclusivo</div><h3>Crear no debería depender de poder tocar.</h3><p>La plataforma abre posibilidades para personas con diferentes capacidades y formas de expresión.</p></div>
+      <div class="differential-card"><div class="tag">AI Producer</div><h3>La IA acompaña la producción.</h3><p>El usuario puede expresar intenciones como “más íntimo” o “que explote el estribillo”.</p></div>
+      <div class="differential-card"><div class="tag">Identidad</div><h3>La canción sigue siendo tuya.</h3><p>La experiencia busca preservar la participación y las decisiones creativas de quien la crea.</p></div>
+      <div class="differential-card"><div class="tag">Evolución</div><h3>Una creación nunca tiene que terminar en la primera versión.</h3><p>Versiones, remixes, colaboraciones y nuevas ideas permiten que una canción continúe creciendo.</p></div>
+    </div>
+
+    <div class="quote">
+      “La oportunidad no está en generar más rápido. Está en ayudar a más personas a crear.”
+    </div>
+  </div>
+</section>
+
+<section id="comunidad">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">05 — Comunidad</div>
+      <h2>Crear sobre lo que<br>otros crearon.</h2>
+      <p class="lead">
+        La comunidad no sería solamente un lugar para escuchar canciones.
+        Sería un espacio donde las ideas pueden continuar, transformarse y encontrar colaboradores.
+      </p>
+    </div>
+
+    <div class="community-wide">
+      <div class="community-feature">
+        <h3>🌎 Un feed de creatividad</h3>
+        <p>Descubrir canciones, beats, riffs, letras e ideas compartidas por otros usuarios.</p>
+        <ul>
+          <li>Escuchar y seguir creadores.</li>
+          <li>Comentar y guardar.</li>
+          <li>Compartir.</li>
+          <li>Proponer colaboraciones.</li>
+        </ul>
+        <div class="mini-tags"><span>🎵 Canciones</span><span>🥁 Beats</span><span>🎸 Riffs</span><span>📝 Letras</span></div>
+      </div>
+
+      <div class="community-feature">
+        <h3>🤝 Una canción puede tener más de un creador</h3>
+        <p>
+          Una persona puede aportar la letra, otra una guitarra, otra una batería,
+          y la IA ayudar a integrar todos esos elementos.
+        </p>
+        <p><strong>La creación se convierte en un proceso compartido.</strong></p>
+        <div class="mini-tags"><span>Componer</span><span>Colaborar</span><span>Remixar</span><span>Crear</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="idea">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">La oportunidad</div>
+      <h2>No todos los músicos<br>empiezan con un instrumento.</h2>
+      <p class="lead">
+        Una persona puede tener una melodía en la cabeza, una letra, un ritmo,
+        una grabación o simplemente una idea. Convertirla en una producción completa
+        tradicionalmente requiere conocimientos, herramientas y tiempo.
+      </p>
+    </div>
+
+    <div class="problem">
+      <div class="panel">
+        <h3>El problema</h3>
+        <p>La música suele quedar atrapada entre lo que imaginamos y lo que sabemos ejecutar.</p>
+        <ul>
+          <li>No sé tocar un instrumento.</li>
+          <li>No sé escribir acordes.</li>
+          <li>No sé producir una batería.</li>
+          <li>No sé grabar o mezclar.</li>
+          <li>No sé usar un DAW.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Un enfoque diferente</h3>
+        <p>No te preguntamos solamente qué canción querés escuchar.</p>
+        <p><strong>Te preguntamos qué tenés.</strong></p>
+        <p>La IA acompaña esa materia prima y ayuda a transformarla en una producción musical.</p>
+      </div>
+    </div>
+
+    <div class="quote">
+      “Mostrame qué tenés y te ayudo a convertirlo en una canción.”
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Cualquier punto de partida</div>
+      <h2>La música puede aparecer<br>de cualquier lugar.</h2>
+      <p class="lead">La plataforma convierte diferentes formas de expresión en materia prima musical.</p>
+    </div>
+
+    <div class="input-grid">
+      <div class="input-card"><div class="icon">🎤</div><strong>Una melodía</strong><span>Tarareá una idea y dale forma musical.</span></div>
+      <div class="input-card"><div class="icon">📝</div><strong>Una letra</strong><span>Partí de una canción que ya escribiste.</span></div>
+      <div class="input-card"><div class="icon">🥁</div><strong>Un ritmo</strong><span>Golpeá una mesa, tus manos o cualquier objeto.</span></div>
+      <div class="input-card"><div class="icon">🎸</div><strong>Un instrumento</strong><span>Grabá una guitarra, piano, bajo o cualquier instrumento.</span></div>
+      <div class="input-card"><div class="icon">🎙️</div><strong>Tu voz</strong><span>Usá tu propia interpretación como parte de la creación.</span></div>
+      <div class="input-card"><div class="icon">💡</div><strong>Solamente una idea</strong><span>Describí lo que imaginás y empezá desde ahí.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="inclusion">
+  <div class="container">
+    <div class="inclusion">
+      <div class="inclusion-grid">
+        <div>
+          <div class="kicker">Diseñada para incluir</div>
+          <h2>La música no debería depender de la capacidad de tocar un instrumento.</h2>
+          <p class="lead">
+            Queremos que la plataforma sea una puerta de entrada a la creación musical
+            también para personas con capacidades motoras disminuidas o con dificultades
+            para ejecutar instrumentos.
+          </p>
+          <p class="lead">
+            Alguien puede no poder tocar una guitarra o un piano y, sin embargo,
+            tener una enorme sensibilidad musical, una gran imaginación y la capacidad
+            de crear ritmos, melodías o ideas increíbles.
+          </p>
+        </div>
+
+        <div class="access-card">
+          <div class="big">🥁 → 🎵</div>
+          <h3>Una idea real puede empezar con un beat.</h3>
+          <p>
+            Pensá en una persona que no puede ejecutar un instrumento con facilidad,
+            pero que puede hacer beatbox, marcar un ritmo con la voz o producir sonidos
+            con movimientos que sí tiene disponibles.
+          </p>
+          <p>
+            La plataforma no debería preguntarle <strong>“¿podés tocar?”</strong>.
+            Debería preguntarle:
+            <strong class="highlight">“¿qué música tenés para crear?”</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">El proceso creativo</div>
+      <h2>Vos aportás.<br>La IA acompaña.</h2>
+      <p class="lead">La persona sigue siendo el origen creativo. La inteligencia artificial ayuda a llevar esa idea más lejos.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step"><div class="num">01 — CAPTURAR</div><h3>Mostrá tu idea</h3><p>Voz, letra, ritmo, instrumento, audio o una simple descripción.</p></div>
+      <div class="step"><div class="num">02 — DEFINIR</div><h3>Elegí cómo querés sonar</h3><p>Género, energía, ambiente, instrumentos, estructura y voz.</p></div>
+      <div class="step"><div class="num">03 — CREAR</div><h3>Construí la canción</h3><p>La IA interpreta tus indicaciones y convierte la idea en una producción.</p></div>
+      <div class="step"><div class="num">04 — EVOLUCIONAR</div><h3>Pedí cambios</h3><p>“Hacé que el estribillo explote.” “Más íntimo.” “Otra guitarra.”</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="producer">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">AI Music Producer</div>
+      <h2>No es solamente generar.<br>Es producir con vos.</h2>
+      <p class="lead">
+        La IA entiende intenciones musicales y ayuda a transformar una producción
+        paso a paso, manteniendo el foco en lo que el creador quiere expresar.
+      </p>
+    </div>
+
+    <div class="producer">
+      <div class="chat">
+        <div class="msg user">Quiero que el primer verso sea íntimo.</div>
+        <div class="msg ai">Voy a reducir la densidad y dejar más espacio para la voz.</div>
+        <div class="msg user">Y que el estribillo explote.</div>
+        <div class="msg ai">Voy a proponer más dinámica, batería, guitarras y coros.</div>
+      </div>
+
+      <div class="track-list">
+        <div class="track"><span>🎤</span><strong>Voz</strong><div class="bar"></div></div>
+        <div class="track"><span>🥁</span><strong>Batería</strong><div class="bar"></div></div>
+        <div class="track"><span>🎸</span><strong>Guitarra eléctrica</strong><div class="bar"></div></div>
+        <div class="track"><span>🎸</span><strong>Bajo</strong><div class="bar"></div></div>
+        <div class="track"><span>🎹</span><strong>Teclados</strong><div class="bar"></div></div>
+        <div class="track"><span>🎤</span><strong>Coros</strong><div class="bar"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Más que una canción</div>
+      <h2>Una creación puede seguir creciendo.</h2>
+      <p class="lead">
+        Una canción puede evolucionar en versiones, convertirse en un remix,
+        abrirse a colaboradores o formar parte de una comunidad que crea sobre lo creado.
+      </p>
+    </div>
+
+    <div class="community">
+      <div class="social-card">
+        <h3>🎚️ Versiones</h3>
+        <p class="lead">Original · Más rock · Estribillo potente · Nueva guitarra · Final</p>
+        <div class="mini-wave">
+          <i style="--h:18px"></i><i style="--h:40px"></i><i style="--h:27px"></i><i style="--h:50px"></i><i style="--h:34px"></i><i style="--h:45px"></i><i style="--h:20px"></i>
+        </div>
+      </div>
+      <div class="social-card">
+        <h3>🤝 Colaboración</h3>
+        <p class="lead">Una persona aporta la letra. Otra, la guitarra. Otra, la batería.</p>
+        <p>La IA ayuda a unir las piezas.</p>
+      </div>
+      <div class="social-card">
+        <h3>🧬 Creative DNA</h3>
+        <p class="lead">La creación conserva el origen de sus elementos: quién aportó la letra, melodía, voz, ritmo y producción.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="vision">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Nuestra visión</div>
+      <h2>Una nueva forma<br>de crear música.</h2>
+    </div>
+    <p class="manifesto">
+      No queremos construir <strong>otra aplicación que genera canciones.</strong>
+      Queremos construir una experiencia donde cualquier persona pueda pasar de
+      <span class="gradient">idea → voz → ritmo → letra → instrumentos → producción → canción</span>.
+    </p>
+    <div class="quote">
+      La mejor experiencia para transformar una idea musical humana en una producción.
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <h2>La música empieza mucho antes de tocar un instrumento.</h2>
+  <p>
+    Empieza cuando alguien imagina un ritmo, escucha una melodía en su cabeza,
+    escribe una frase, canta una idea o simplemente siente que tiene algo para decir.
+  </p>
+  <a class="btn btn-primary" href="#idea">Explorar la idea ↑</a>
+</div>
+</main>
+
+<footer>
+  <div class="container">
+    <span>SONARA — Concepto de producto</span>
+    <span>Idea · Inclusión · IA · Música</span>
+  </div>
+</footer>
+</body>
+</html>
